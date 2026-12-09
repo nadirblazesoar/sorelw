@@ -1,0 +1,82 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+[project]
+name = "jetx"
+version = "0.2.0"
+description = "Trading strategies written as expressions over (time, symbol), simulated bar by bar on plain arrays with Qubx's fills"
+authors = [{ name = "Dmitry Marienko", email = "dmitry.ema@gmail.com" }]
+readme = "README.md"
+license = { text = "GPL-3.0-only" }
+requires-python = ">=3.12,<4.0"
+keywords = ["trading", "backtesting", "quant", "qubx", "numba"]
+classifiers = [
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: POSIX :: Linux",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "numba>=0.60",
+    "pyarrow>=15",
+    "qubx[connectors]>=5.11.2",
+    "exchange-calendars>=4.5",
+]
+
+[project.urls]
+Homepage = "https://github.com/xLydianSoftware/jet"
+Repository = "https://github.com/xLydianSoftware/jet"
+
+[project.optional-dependencies]
+# - Qubx's charts and tearsheets (and its %qubxd notebook setup); Qubx's iceberg storage
+viz = ["qubx[viz]>=5.11.2"]
+iceberg = ["qubx[iceberg]>=5.11.2"]
+
+[build-system]
+requires = ["poetry-core>=1.9.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+package-mode = true
+packages = [{ include = "jet", from = "src" }]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.14.0,<0.16",
+    "pytest>=8.2.0,<9",
+    "jetx[viz,iceberg]",
+    "ipykernel>=6.29",
+    "scikit-learn>=1.10.0",
+]
+
+[tool.uv]
+index-url = "https://pypi.org/simple"
+prerelease = "allow"
+
+[tool.uv.sources]
+qubx = { git = "https://github.com/xLydianSoftware/Qubx.git", tag = "v5.11.2" }
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+addopts = "--disable-warnings"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint.extend-per-file-ignores]
+"*.ipynb" = [
+    "F405",
+    "F401",
+    "E701",
+    "E402",
+    "F403",
+    "E401",
+    "E702",
+    "F821",
+    "E731",
+    "I001",
+]
+
